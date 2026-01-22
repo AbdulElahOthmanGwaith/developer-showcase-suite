@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة العائد على الاستثمار - ROI Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg-primary: #f0fdf4;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #d1fae5;
+            --text-primary: #064e3b;
+            --text-secondary: #065f46;
+            --text-muted: #6ee7b7;
+            --border: #a7f3d0;
+            --shadow-sm: 0 1px 2px 0 rgb(16 185 129 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(16 185 129 / 0.1), 0 2px 4px -2px rgb(16 185 129 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(16 185 129 / 0.1), 0 4px 6px -4px rgb(16 185 129 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(16 185 129 / 0.1), 0 8px 10px -6px rgb(16 185 129 / 0.1);
+        }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .calculator-header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            color: var(--text-secondary);
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .input-value {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .input-hint {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Range Slider */
+        .range-container {
+            position: relative;
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Number Input */
+        .number-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .number-input {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .number-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .input-suffix {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Calculate Button */
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Results Section */
+        .results-section {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 100px;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .results-header h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ROI Display */
+        .roi-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .roi-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .roi-value.positive {
+            color: var(--primary);
+        }
+
+        .roi-value.negative {
+            color: var(--danger);
+        }
+
+        .roi-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 16px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 0.5s ease, background 0.3s ease;
+        }
+
+        .progress-fill.positive {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .progress-fill.negative {
+            background: linear-gradient(90deg, var(--accent), var(--danger));
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Results Cards */
+        .results-cards {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-card {
+            background: var(--bg-tertiary);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-card-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .result-card-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Investment Breakdown */
+        .breakdown-chart {
+            margin-bottom: 1.5rem;
+        }
+
+        .breakdown-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .breakdown-bar {
+            height: 32px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+
+        .breakdown-fill.investment {
+            background: linear-gradient(90deg, var(--secondary), var(--primary-dark));
+        }
+
+        .breakdown-fill.profit {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        .breakdown-legend {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .legend-dot.investment {
+            background: linear-gradient(90deg, var(--secondary), var(--primary-dark));
+        }
+
+        .legend-dot.profit {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            padding: 0.5rem 0;
+            padding-right: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .results-section {
+                position: static;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .main {
+                padding: 1.5rem 1rem;
+            }
+
+            .calculator-section,
+            .results-section {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+
+            .roi-value {
+                font-size: 3rem;
+            }
+
+            .calculator-header h1 {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">📊</div>
+            <span>ROI Calculator</span>
+        </div>
+        <button class="back-btn" onclick="window.location.href = '../index.html'">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            العودة
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="calculator-header">
+                <div class="calculator-icon">💰</div>
+                <h1>حاسبة العائد على الاستثمار</h1>
+                <p>احسب نسبة العائد على استثمارك واتخذ قرارات مالية أفضل</p>
+            </div>
+
+            <!-- Investment Amount -->
+            <div class="input-group">
+                <label class="input-label">
+                    مبلغ الاستثمار
+                    <span class="input-value" id="investmentValue">$10,000</span>
+                </label>
+                <div class="range-container">
+                    <input type="range" class="range-slider" id="investmentSlider" min="1000" max="100000" step="1000" value="10000">
+                </div>
+            </div>
+
+            <!-- Investment Period -->
+            <div class="input-group">
+                <label class="input-label">
+                    فترة الاستثمار
+                    <span class="input-value" id="periodValue">12 شهر</span>
+                </label>
+                <div class="range-container">
+                    <input type="range" class="range-slider" id="periodSlider" min="1" max="60" step="1" value="12">
+                </div>
+            </div>
+
+            <!-- Expected Return Rate -->
+            <div class="input-group">
+                <label class="input-label">
+                    معدل العائد المتوقع
+                    <span class="input-value" id="rateValue">15%</span>
+                </label>
+                <div class="range-container">
+                    <input type="range" class="range-slider" id="rateSlider" min="1" max="100" step="1" value="15">
+                </div>
+            </div>
+
+            <!-- Monthly Contribution -->
+            <div class="input-group">
+                <label class="input-label">إضافة شهرية</label>
+                <p class="input-hint">المبلغ الذي تخطط لإضافته شهرياً</p>
+                <div class="number-input-wrapper">
+                    <input type="number" class="number-input" id="monthlyContribution" value="500" min="0" step="100">
+                    <span class="input-suffix">دولار/شهر</span>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calculate-btn" id="calculateBtn">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+                احسب العائد
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="results-header">
+                <h2>نتائج الحساب</h2>
+            </div>
+
+            <!-- ROI Display -->
+            <div class="roi-display">
+                <div class="roi-value positive" id="roiResult">0%</div>
+                <div class="roi-label">نسبة العائد على الاستثمار</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill positive" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>خسارة</span>
+                    <span>عائد متوقع</span>
+                    <span>عائد ممتاز</span>
+                </div>
+            </div>
+
+            <!-- Results Cards -->
+            <div class="results-cards">
+                <div class="result-card">
+                    <span class="result-card-label">إجمالي المبلغ المستثمر</span>
+                    <span class="result-card-value" id="totalInvested">$0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-card-label">إجمالي العائد</span>
+                    <span class="result-card-value" id="totalReturn">$0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-card-label">صافي الربح</span>
+                    <span class="result-card-value" id="netProfit">$0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-card-label">القيمة النهائية</span>
+                    <span class="result-card-value" id="finalValue">$0</span>
+                </div>
+            </div>
+
+            <!-- Investment Breakdown -->
+            <div class="breakdown-chart">
+                <div class="breakdown-title">توزيع الاستثمار والعائد</div>
+                <div class="breakdown-bar">
+                    <div class="breakdown-fill investment" id="investmentFill" style="width: 50%">50%</div>
+                    <div class="breakdown-fill profit" id="profitFill" style="width: 50%">50%</div>
+                </div>
+                <div class="breakdown-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot investment"></span>
+                        <span>الاستثمار</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot profit"></span>
+                        <span>العائد</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="tips-section">
+                <div class="tips-header">
+                    <span>💡</span>
+                    <span>نصائح للاستثمار</span>
+                </div>
+                <ul class="tips-list">
+                    <li>تنويع المحفظة الاستثمارية يقلل المخاطر</li>
+                    <li>الاستثمار طويل الأمد يحقق عوائد أفضل</li>
+                    <li>راجع استثماراتك بشكل دوري</li>
+                    <li>لا تستثمر أكثر مما يمكنك تحمل خسارته</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // DOM Elements
+        const investmentSlider = document.getElementById('investmentSlider');
+        const periodSlider = document.getElementById('periodSlider');
+        const rateSlider = document.getElementById('rateSlider');
+        const monthlyContribution = document.getElementById('monthlyContribution');
+        const calculateBtn = document.getElementById('calculateBtn');
+
+        const investmentValue = document.getElementById('investmentValue');
+        const periodValue = document.getElementById('periodValue');
+        const rateValue = document.getElementById('rateValue');
+
+        const roiResult = document.getElementById('roiResult');
+        const progressFill = document.getElementById('progressFill');
+        const totalInvested = document.getElementById('totalInvested');
+        const totalReturn = document.getElementById('totalReturn');
+        const netProfit = document.getElementById('netProfit');
+        const finalValue = document.getElementById('finalValue');
+        const investmentFill = document.getElementById('investmentFill');
+        const profitFill = document.getElementById('profitFill');
+
+        // Format currency
+        function formatCurrency(amount) {
+            return '$' + Math.round(amount).toLocaleString('en-US');
+        }
+
+        // Update display values
+        function updateDisplayValues() {
+            investmentValue.textContent = formatCurrency(investmentSlider.value);
+            periodValue.textContent = periodSlider.value + ' شهر';
+            rateValue.textContent = rateSlider.value + '%';
+        }
+
+        // Calculate ROI
+        function calculateROI() {
+            const principal = parseFloat(investmentSlider.value);
+            const months = parseInt(periodSlider.value);
+            const annualRate = parseFloat(rateSlider.value);
+            const monthlyContributionAmount = parseFloat(monthlyContribution.value) || 0;
+
+            // Monthly interest rate
+            const monthlyRate = annualRate / 100 / 12;
+
+            // Calculate future value with monthly contributions (compound interest formula)
+            let futureValue = principal * Math.pow(1 + monthlyRate, months);
+            
+            if (monthlyContributionAmount > 0) {
+                futureValue += monthlyContributionAmount * 
+                    ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+            }
+
+            // Calculate total invested
+            const totalInvestedAmount = principal + (monthlyContributionAmount * months);
+
+            // Calculate net profit
+            const netProfitAmount = futureValue - totalInvestedAmount;
+
+            // Calculate ROI percentage
+            const roiPercentage = (netProfitAmount / totalInvestedAmount) * 100;
+
+            // Update results
+            roiResult.textContent = roiPercentage.toFixed(1) + '%';
+            roiResult.className = 'roi-value ' + (roiPercentage >= 0 ? 'positive' : 'negative');
+
+            // Update progress bar (scale: -50% to +200%)
+            const progress = Math.min(Math.max((roiPercentage + 50) / 250 * 100, 0), 100);
+            progressFill.style.width = progress + '%';
+            progressFill.className = 'progress-fill ' + (roiPercentage >= 0 ? 'positive' : 'negative');
+
+            // Update cards
+            totalInvested.textContent = formatCurrency(totalInvestedAmount);
+            totalReturn.textContent = formatCurrency(futureValue);
+            netProfit.textContent = formatCurrency(netProfitAmount);
+            finalValue.textContent = formatCurrency(futureValue);
+
+            // Update breakdown
+            const total = futureValue;
+            const investmentPercent = (totalInvestedAmount / total) * 100;
+            const profitPercent = (netProfitAmount / total) * 100;
+
+            investmentFill.style.width = investmentPercent + '%';
+            investmentFill.textContent = investmentPercent > 10 ? investmentPercent.toFixed(0) + '%' : '';
+            profitFill.style.width = profitPercent + '%';
+            profitFill.textContent = profitPercent > 10 ? profitPercent.toFixed(0) + '%' : '';
+        }
+
+        // Event Listeners
+        investmentSlider.addEventListener('input', () => {
+            updateDisplayValues();
+            calculateROI();
+        });
+
+        periodSlider.addEventListener('input', () => {
+            updateDisplayValues();
+            calculateROI();
+        });
+
+        rateSlider.addEventListener('input', () => {
+            updateDisplayValues();
+            calculateROI();
+        });
+
+        monthlyContribution.addEventListener('input', calculateROI);
+        calculateBtn.addEventListener('click', calculateROI);
+
+        // Initial calculation
+        updateDisplayValues();
+        calculateROI();
+
+        // Animate results on load
+        document.querySelector('.results-section').style.opacity = '0';
+        document.querySelector('.results-section').style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            document.querySelector('.results-section').style.transition = 'all 0.6s ease';
+            document.querySelector('.results-section').style.opacity = '1';
+            document.querySelector('.results-section').style.transform = 'translateY(0)';
+        }, 300);
+    </script>
+</body>
+</html>

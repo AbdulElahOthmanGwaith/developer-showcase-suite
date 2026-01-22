@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المدونة - مدونتي التقنية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f5f5f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border: #e5e5e5;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 3rem;
+        }
+
+        /* Featured Post */
+        .featured-post {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .featured-post:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .featured-image {
+            height: 350px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+        }
+
+        .featured-content {
+            padding: 2rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-category {
+            padding: 0.35rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .post-date,
+        .post-read-time {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .featured-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .featured-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .featured-title a:hover {
+            color: var(--primary);
+        }
+
+        .featured-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-name {
+            font-weight: 600;
+        }
+
+        .author-role {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+        }
+
+        /* Posts List */
+        .posts-list {
+            margin-bottom: 3rem;
+        }
+
+        .post-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+
+        .post-card-image {
+            width: 180px;
+            height: 130px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--border));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .post-card-content {
+            flex: 1;
+        }
+
+        .post-card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .post-card-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .post-card-title a:hover {
+            color: var(--primary);
+        }
+
+        .post-card-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-widget {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .widget-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        /* Categories Widget */
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .categories-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .categories-list a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .categories-list .count {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        /* Popular Posts Widget */
+        .popular-posts {
+            list-style: none;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .popular-post:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .popular-post:first-child {
+            padding-top: 0;
+        }
+
+        .popular-post-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--border));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .popular-post-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .popular-post-content h4 a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .popular-post-content h4 a:hover {
+            color: var(--primary);
+        }
+
+        .popular-post-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Tags Widget */
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--bg-tertiary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Newsletter Widget */
+        .newsletter-form {
+            text-align: center;
+        }
+
+        .newsletter-form p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .sidebar-widget {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .header-actions {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .main {
+                padding: 2rem 1rem;
+            }
+
+            .featured-image {
+                height: 200px;
+                font-size: 4rem;
+            }
+
+            .featured-title {
+                font-size: 1.35rem;
+            }
+
+            .post-card {
+                flex-direction: column;
+            }
+
+            .post-card-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .post-meta {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📝</div>
+                <span>مدونتي</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#">المقالات</a></li>
+                <li><a href="#">عن المدونة</a></li>
+                <li><a href="#">التواصل</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="search-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+                <a href="#" class="btn btn-primary">اشترك</a>
+            </div>
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="content">
+            <!-- Featured Post -->
+            <article class="featured-post">
+                <div class="featured-image">💻</div>
+                <div class="featured-content">
+                    <div class="post-meta">
+                        <span class="post-category">تطوير الويب</span>
+                        <span class="post-date">15 يناير 2024</span>
+                        <span class="post-read-time">10 دقائق قراءة</span>
+                    </div>
+                    <h2 class="featured-title">
+                        <a href="#">أفضل الممارسات في تطوير مواقع الويب الحديثة عام 2024</a>
+                    </h2>
+                    <p class="featured-excerpt">في هذا المقال نستعرض أهم التقنيات والأساليب الحديثة في تطوير الويب، من frameworks الجديدة إلى أفضل أدوات التصميم والتطوير التي يجب على كل مطور معرفتها.</p>
+                    <div class="post-author">
+                        <div class="author-avatar">أ م</div>
+                        <div>
+                            <div class="author-name">أحمد محمد</div>
+                            <div class="author-role">مطور ويب محترف</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Section Title -->
+            <h2 class="section-title">أحدث المقالات</h2>
+
+            <!-- Posts List -->
+            <div class="posts-list">
+                <article class="post-card">
+                    <div class="post-card-image">⚛️</div>
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="#">دليل شامل لتعلم React.js من الصفر إلى الاحتراف</a>
+                        </h3>
+                        <p class="post-card-excerpt">سلسلة دروس متكاملة لتعلم مكتبة React.js، تغطي جميع المفاهيم الأساسية والمتقدمة مع أمثلة عملية وتطبيقات حقيقية.</p>
+                        <div class="post-card-meta">
+                            <span>12 يناير 2024</span>
+                            <span>•</span>
+                            <span>15 دقيقة قراءة</span>
+                            <span>•</span>
+                            <span>تطوير الويب</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-card-image">🎨</div>
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="#">مبادئ التصميم التفاعلي وتجربة المستخدم</a>
+                        </h3>
+                        <p class="post-card-excerpt">تعرف على أساسيات التصميم التفاعلي وكيف يمكن لتحسين تجربة المستخدم أن يزيد من معدل التحويل والرضا لدى زوار موقعك.</p>
+                        <div class="post-card-meta">
+                            <span>10 يناير 2024</span>
+                            <span>•</span>
+                            <span>8 دقائق قراءة</span>
+                            <span>•</span>
+                            <span>تصميم</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-card-image">🚀</div>
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="#">تحسين أداء المواقع: دليل المطورين</a>
+                        </h3>
+                        <p class="post-card-excerpt">استراتيجيات وتقنيات متقدمة لتحسين سرعة أداء المواقع، من تحسين الصور إلى تقنيات التخزين المؤقت والتحميل الكسول.</p>
+                        <div class="post-card-meta">
+                            <span>8 يناير 2024</span>
+                            <span>•</span>
+                            <span>12 دقيقة قراءة</span>
+                            <span>•</span>
+                            <span>أداء</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-card-image">🔒</div>
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="#">الأمان السيبراني للمواقع: كيف تحمي موقعك؟</a>
+                        </h3>
+                        <p class="post-card-excerpt">دليل شامل لأفضل ممارسات الأمان السيبراني للمواقع، من شهادات SSL إلى حماية against الهجمات الشائعة.</p>
+                        <div class="post-card-meta">
+                            <span>5 يناير 2024</span>
+                            <span>•</span>
+                            <span>10 دقائق قراءة</span>
+                            <span>•</span>
+                            <span>أمان</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-card-image">📱</div>
+                    <div class="post-card-content">
+                        <h3 class="post-card-title">
+                            <a href="#">تصميم مواقع متجاوبة: كل ما تحتاج معرفته</a>
+                        </h3>
+                        <p class="post-card-excerpt">فهم أساسيات التصميم المتجاوب وكيفية إنشاء مواقع تعمل بسلاسة على جميع الأجهزة، من الهواتف إلى الشاشات الكبيرة.</p>
+                        <div class="post-card-meta">
+                            <span>3 يناير 2024</span>
+                            <span>•</span>
+                            <span>7 دقائق قراءة</span>
+                            <span>•</span>
+                            <span>تصميم متجاوب</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">التصنيفات</h3>
+                <ul class="categories-list">
+                    <li><a href="#">تطوير الويب <span class="count">24</span></a></li>
+                    <li><a href="#">تصميم UI/UX <span class="count">18</span></a></li>
+                    <li><a href="#">برمجة <span class="count">15</span></a></li>
+                    <li><a href="#">أمان <span class="count">12</span></a></li>
+                    <li><a href="#">أداء <span class="count">9</span></a></li>
+                    <li><a href="#">أدوات <span class="count">7</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Popular Posts Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">المقالات الشائعة</h3>
+                <ul class="popular-posts">
+                    <li class="popular-post">
+                        <div class="popular-post-image">⚛️</div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">دليل شامل لتعلم React.js</a></h4>
+                            <span class="popular-post-date">12 يناير 2024</span>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <div class="popular-post-image">💻</div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">أفضل الممارسات في تطوير الويب</a></h4>
+                            <span class="popular-post-date">15 يناير 2024</span>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <div class="popular-post-image">🚀</div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">تحسين أداء المواقع</a></h4>
+                            <span class="popular-post-date">8 يناير 2024</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tags Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">الكلمات الدلالية</h3>
+                <div class="tags-cloud">
+                    <a href="#" class="tag">JavaScript</a>
+                    <a href="#" class="tag">React</a>
+                    <a href="#" class="tag">CSS</a>
+                    <a href="#" class="tag">HTML</a>
+                    <a href="#" class="tag">UI Design</a>
+                    <a href="#" class="tag">UX</a>
+                    <a href="#" class="tag">Performance</a>
+                    <a href="#" class="tag">Security</a>
+                    <a href="#" class="tag">Web</a>
+                    <a href="#" class="tag">Development</a>
+                </div>
+            </div>
+
+            <!-- Newsletter Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">النشرة البريدية</h3>
+                <form class="newsletter-form">
+                    <p>اشترك في النشرة البريدية لتصلك آخر المقالات والتحديثات</p>
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button type="submit">اشترك الآن</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">📝 مدونتي التقنية</div>
+            <p>مدونة تقنية عربية تهتم ببرمجة الويب وتطوير التطبيقات</p>
+            <p style="margin-top: 1rem;">جميع الحقوق محفوظة © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Newsletter Form Submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('شكراً لاشتراكك! سنرسل لك آخر المقالات على بريدك الإلكتروني.');
+                this.reset();
+            }
+        });
+
+        // Smooth scroll for post links
+        document.querySelectorAll('.post-card-title a, .featured-title a, .popular-post-content h4 a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('سيتم توجيهك إلى المقالة الكاملة...');
+            });
+        });
+
+        // Animate posts on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.post-card, .sidebar-widget').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Category hover effect
+        document.querySelectorAll('.categories-list a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.querySelector('.count').style.background = 'rgba(255, 255, 255, 0.2)';
+            });
+            link.addEventListener('mouseleave', function() {
+                this.querySelector('.count').style.background = 'rgba(0, 0, 0, 0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
